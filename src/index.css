@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #0f131c;
+  --color-surface-dim: #0f131c;
+  --color-surface-bright: #353942;
+  --color-surface-container-lowest: #0a0e16;
+  --color-surface-container-low: #181c24;
+  --color-surface-container: #1c2028;
+  --color-surface-container-high: #262a33;
+  --color-surface-container-highest: #31353e;
+  --color-surface-variant: #31353e;
+  --color-surface-tint: #00daf3;
+
+  --color-background: #0f131c;
+  --color-on-background: #dfe2ee;
+  --color-on-surface: #dfe2ee;
+  --color-on-surface-variant: #bac9cc;
+  --color-inverse-surface: #dfe2ee;
+  --color-inverse-on-surface: #2c3039;
+
+  --color-outline: #849396;
+  --color-outline-variant: #3b494c;
+
+  --color-primary: #c3f5ff;
+  --color-on-primary: #00363d;
+  --color-primary-container: #00e5ff;
+  --color-on-primary-container: #00626e;
+  --color-inverse-primary: #006875;
+  --color-primary-fixed: #9cf0ff;
+  --color-primary-fixed-dim: #00daf3;
+  --color-on-primary-fixed: #001f24;
+  --color-on-primary-fixed-variant: #004f58;
+
+  --color-secondary: #7bd0ff;
+  --color-on-secondary: #00354a;
+  --color-secondary-container: #00a6e0;
+  --color-on-secondary-container: #00374d;
+  --color-secondary-fixed: #c4e7ff;
+  --color-secondary-fixed-dim: #7bd0ff;
+  --color-on-secondary-fixed: #001e2c;
+  --color-on-secondary-fixed-variant: #004c69;
+
+  --color-tertiary: #a8ffd2;
+  --color-on-tertiary: #003824;
+  --color-tertiary-container: #5be9ad;
+  --color-on-tertiary-container: #006645;
+  --color-tertiary-fixed: #6ffbbe;
+  --color-tertiary-fixed-dim: #4edea3;
+  --color-on-tertiary-fixed: #002113;
+  --color-on-tertiary-fixed-variant: #005236;
+
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-crimson: #ef4444;
+  --color-amber: #f59e0b;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #0f131c;
+    color: #dfe2ee;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #0f131c;
+    overscroll-behavior-y: contain;
+  }
+}
+
+.industrial-grid {
+  background-size: 28px 28px;
+  background-image:
+    linear-gradient(to right, rgba(59, 73, 76, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 73, 76, 0.14) 1px, transparent 1px);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
+}
+
+.glow-crimson {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.42);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 14px rgba(110, 251, 190, 0.25);
+}
+
+.glow-amber {
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+}
+
+.hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(239, 68, 68, 0.22),
+    rgba(239, 68, 68, 0.22) 8px,
+    rgba(10, 14, 22, 0.75) 8px,
+    rgba(10, 14, 22, 0.75) 16px
+  );
+}
+
+.tabular-telemetry {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Industrial Hardware Slider */
+input[type="range"].saisc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  outline: none;
+}
+
+input[type="range"].saisc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 26px;
+  background: #00e5ff;
+  border: 1.5px solid #c3f5ff;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+  transition: transform 0.1s ease;
+}
+
+input[type="range"].saisc-slider::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+}
+
+input[type="range"].saisc-slider::-moz-range-thumb {
+  width: 22px;
+  height: 26px;
+  background: #00e5ff;
+  border: 1.5px solid #c3f5ff;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.65);
+}
+
+/* Custom subtle scrollbars for serial terminal */
+.saisc-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.saisc-scroll::-webkit-scrollbar-track {
+  background: #0a0e16;
+}
+.saisc-scroll::-webkit-scrollbar-thumb {
+  background: #3b494c;
+  border-radius: 3px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-enter {
+  animation: fadeInSlide 0.18s ease-out forwards;
+}

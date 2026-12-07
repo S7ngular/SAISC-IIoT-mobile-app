@@ -1,0 +1,18 @@
+{
+  "name": "S.A.I.S.C // IIoT ESP32-WROOM",
+  "short_name": "SAISC IIoT",
+  "description": "Controle e telemetria industrial para esteira identificadora e separadora por servomotor",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f131c",
+  "theme_color": "#0f131c",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
